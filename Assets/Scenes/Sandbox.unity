@@ -4112,6 +4112,7 @@ MonoBehaviour:
   - {fileID: 177158249}
   - {fileID: 424670090}
   - {fileID: 37369062}
+<<<<<<< Updated upstream
   - {fileID: 37369062}
 --- !u!1 &952669024
 GameObject:
@@ -4240,6 +4241,9 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.08
   m_Center: {x: 0, y: 0, z: 0}
+=======
+  - {fileID: 1570712216}
+>>>>>>> Stashed changes
 --- !u!1001 &1057233269
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5685,6 +5689,7 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 2
+<<<<<<< Updated upstream
 --- !u!114 &1570712217
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5699,6 +5704,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Reaparicion
   puntoDeInicio: {fileID: 1602674824}
   alturaMinima: -2
+=======
+--- !u!4 &1570712216 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5486294323523781710, guid: 48c8bc52be354c74fbf00208d512b611, type: 3}
+  m_PrefabInstance: {fileID: 1570712209}
+  m_PrefabAsset: {fileID: 0}
+>>>>>>> Stashed changes
 --- !u!1 &1583828266 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3312628150132862403, guid: 52987b0d26f869e469b381ac270c5d7e, type: 3}
