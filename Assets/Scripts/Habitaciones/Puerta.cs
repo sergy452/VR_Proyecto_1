@@ -1,7 +1,12 @@
+using Unity.Collections.Tests.CoreCLR.TestJobs;
 using UnityEngine;
 
 public class Puerta : MonoBehaviour
 {
+    
+
+    private bool yaAbierta = false;
+
     [Tooltip("Hacia dónde se desplaza al abrirse, en metros")]
     public Vector3 desplazamiento = new Vector3(0.9f, 0f, 0f);
     public float velocidad = 1f;
