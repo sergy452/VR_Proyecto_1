@@ -9,10 +9,30 @@ public class MinijuegoLlave : MonoBehaviour
     public GameObject boton;
     bool cubileteSubido;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("Puerta")]
+    [Tooltip("La hoja de la puerta que se mueve. NO puede estar marcada como Static.")]
+    public Transform puerta;
+    [Tooltip("Metros que se desliza en el eje Z. Si se abre hacia el lado equivocado, pon un valor negativo.")]
+    public float distanciaApertura = 1.5f;
+    [Tooltip("Marcado: desliza en el eje Z local de la puerta. Desmarcado: en el eje Z del mundo.")]
+    public bool ejeZLocal = false;
+    [Tooltip("Segundos que tarda en abrirse.")]
+    public float duracion = 1.5f;
+
+    Vector3 puertaPosicionCerrada;
+    Vector3 puertaPosicionAbierta;
+    bool abierta;
+    bool puertaTerminada;
+    Coroutine animacion;
+
     void Start()
     {
         cubileteSubido = false;
+
+        if (puerta != null)
+            puertaPosicionCerrada = puerta.position;
+        else
+            Debug.LogWarning("MinijuegoLlave: no has asignado la puerta.");
     }
 
     public void IniciarMinijuego()
@@ -22,6 +42,42 @@ public class MinijuegoLlave : MonoBehaviour
             StartCoroutine(MinijuegoCubiletes());
             cubileteSubido = true;
         }
+
+        AbrirPuerta();
+    }
+
+    public void AbrirPuerta()
+    {
+        if (abierta || puerta == null) return;
+        abierta = true;
+        if (animacion != null) StopCoroutine(animacion);
+        animacion = StartCoroutine(AnimarPuerta());
+    }
+
+    // Desliza la puerta en el eje Z (como una puerta japonesa), sin girarla.
+    IEnumerator AnimarPuerta()
+    {
+        Vector3 eje = ejeZLocal ? puerta.forward : Vector3.forward;
+        Vector3 inicio = puerta.position;
+        Vector3 final = puertaPosicionCerrada + eje * distanciaApertura;
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.deltaTime / Mathf.Max(0.01f, duracion);
+            puerta.position = Vector3.Lerp(inicio, final, Mathf.SmoothStep(0f, 1f, t));
+            yield return null;
+        }
+        puerta.position = final;
+        puertaPosicionAbierta = final;
+        puertaTerminada = true;
+    }
+
+    // Una vez abierta, la puerta se queda abierta pase lo que pase:
+    // si otro script o la física la mueve, aquí se vuelve a dejar en su sitio.
+    void LateUpdate()
+    {
+        if (puertaTerminada && puerta != null)
+            puerta.position = puertaPosicionAbierta;
     }
 
     public IEnumerator MinijuegoCubiletes()
@@ -48,11 +104,5 @@ public class MinijuegoLlave : MonoBehaviour
         }
 
         yield return null;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }
